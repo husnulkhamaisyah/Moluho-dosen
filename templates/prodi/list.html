@@ -1,0 +1,55 @@
+{% extends 'base/superadmin.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h4>Data Program Studi</h4>
+        <a href="{% url 'prodi_create' %}" class="btn btn-primary">+ Tambah Data</a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+                
+                <thead class="text-center">
+                    <tr>
+                        <th style="background:#0d6efd; color:white;">No</th>
+                        <th style="background:#0d6efd; color:white;">Kode</th>
+                        <th style="background:#0d6efd; color:white;">Nama Prodi</th>
+                        <th style="background:#0d6efd; color:white;">Jenjang</th>
+                        <th style="background:#0d6efd; color:white;">Jurusan</th>
+                        <th style="background:#0d6efd; color:white;">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in data %}
+                    <tr>
+                        <td class="text-center">{{ forloop.counter }}</td>
+                        <td>{{ item.kode_prodi }}</td>
+                        <td>{{ item.nama_prodi }}</td>
+                        <td>{{ item.id_jenjang }}</td>
+                        <td>{{ item.id_jurusan }}</td>
+                        <td class="text-center">
+                            <a href="{% url 'prodi_update' item.id_prodi %}" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="{% url 'prodi_delete' item.id_prodi %}" class="btn btn-danger btn-sm">Hapus</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">Data kosong</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base/superadmin.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h4>Data Fakultas / Unit Kerja</h4>
+        <a href="{% url 'unitkerja_create' %}" class="btn btn-primary">+ Tambah Data</a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="text-center">
+                    <tr>
+                        <th style="background:#0d6efd; color:white;">No</th>
+                        <th style="background:#0d6efd; color:white;">Kode</th>
+                        <th style="background:#0d6efd; color:white;">Nama Unit</th>
+                        <th style="background:#0d6efd; color:white;">Unit Kerja</th>
+                        <th style="background:#0d6efd; color:white;">Jenis</th>
+                        <th style="background:#0d6efd; color:white;">Singkatan</th>
+                        <th style="background:#0d6efd; color:white;">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in data %}
+                    <tr>
+                        <td class="text-center">{{ forloop.counter }}</td>
+                        <td>{{ item.kodeunit|default:"-" }}</td>
+                        <td>{{ item.nama_unit|default:"-" }}</td>
+                        <td>{{ item.unitkerja|default:"-" }}</td>
+                        <td>{{ item.jenisunit|default:"-" }}</td>
+                        <td>{{ item.nama_singkat|default:"-" }}</td>
+                        <td class="text-center">
+                            <a href="{% url 'unitkerja_update' item.id %}" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="{% url 'unitkerja_delete' item.id %}" class="btn btn-danger btn-sm">Hapus</a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center">Data belum ada</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

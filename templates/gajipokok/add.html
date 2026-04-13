@@ -1,0 +1,50 @@
+{% extends 'base/superadmin.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow border-0">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">{{ title }}</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label>Masa Kerja (Tahun)</label>
+                    {{ form.mkg_tahun }}
+                </div>
+
+                <div class="mb-3">
+                    <label>Gaji Pokok</label>
+                    {{ form.gaji_pokok }}
+                </div>
+
+                <div class="mb-3">
+                    <label>Pangkat / Golongan</label>
+                    {{ form.tpangkatgolongan }}
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'gajipokok_list' %}" class="btn btn-secondary">
+                        Kembali
+                    </a>
+
+                    <button type="submit" class="btn btn-success">
+                        💾 Simpan
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base/superadmin.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h4>Data Dokumen Pegawai</h4>
+        <a href="{% url 'dokumenpegawai_create' %}" class="btn btn-primary">
+            + Tambah Data
+        </a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="text-center">
+                    <tr>
+                        <th style="background:#0d6efd; color:white;">No</th>
+                        <th style="background:#0d6efd; color:white;">Pegawai</th>
+                        <th style="background:#0d6efd; color:white;">Jenis Dokumen</th>
+                        <th style="background:#0d6efd; color:white;">Nomor</th>
+                        <th style="background:#0d6efd; color:white;">Status</th>
+                        <th style="background:#0d6efd; color:white;">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for d in data %}
+                    <tr>
+                        <td class="text-center">{{ forloop.counter }}</td>
+                        <td>{{ d.tpegawai.nama_pegawai }}</td>
+                        <td>{{ d.tjenisdokumen }}</td>
+                        <td>{{ d.nomordokumen }}</td>
+                        <td>{{ d.status }}</td>
+
+                        <td class="text-center">
+                            <a href="{% url 'dokumenpegawai_update' d.iddokumen %}" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="{% url 'dokumenpegawai_delete' d.iddokumen %}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Yakin hapus data ini?')">
+                                Hapus
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">Data belum ada</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

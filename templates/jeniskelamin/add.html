@@ -1,0 +1,20 @@
+{% extends 'base/superadmin.html' %}
+
+{% block content %}
+
+<h3>{{ title }}</h3>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="mb-3">
+<label>Jenis Kelamin</label>
+{{ form.jeniskelamin}}
+</div>
+
+<button class="btn btn-success">Simpan</button>
+<a href="{% url 'jeniskelamin_list' %}" class="btn btn-secondary">Kembali</a>
+
+</form>
+
+{% endblock %}

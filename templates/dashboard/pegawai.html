@@ -1,0 +1,40 @@
+{% extends 'base/pegawai.html' %}
+
+{% block content %}
+
+<h4 class="mb-4">Dashboard Pegawai</h4>
+
+<div class="row">
+
+<!-- PROFIL -->
+<div class="col-md-4">
+<div class="card p-4">
+<h5>Profil Pegawai</h5>
+<hr>
+<p><b>Nama :</b> {{ user.first_name }}</p>
+<p><b>Username :</b> {{ user.username }}</p>
+<p><b>Status :</b> Pegawai</p>
+</div>
+</div>
+
+<!-- INFORMASI -->
+<div class="col-md-8">
+<div class="card p-4">
+<h5>Informasi Sistem</h5>
+<hr>
+
+<p>
+Selamat datang di <b>MOLUHO (Manajemen Online Kepegawaian Universitas Halu Oleo)</b>.
+</p>
+
+<p>
+Melalui sistem ini pegawai dapat mengelola data kepegawaian,
+mengakses dokumen pribadi, serta mengajukan perubahan data secara digital.
+</p>
+
+</div>
+</div>
+
+</div>
+
+{% endblock %}

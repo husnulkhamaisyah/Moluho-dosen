@@ -1,0 +1,32 @@
+{% extends 'base/superadmin.html' %}
+
+{% block content %}
+
+<h3>Data Jenis kelamin</h3>
+
+<a href="{% url 'jeniskelamin_tambah' %}" class="btn btn-primary mb-3">
+Tambah Jenis Kelamin
+</a>
+
+<table class="table table-bordered">
+<tr>
+<th>No</th>
+<th>Jenis Kelamin</th>
+<th>Aksi</th>
+</tr>
+
+{% for a in data %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ a.jeniskelamin }}</td>
+<td>
+<a href="{% url 'jeniskelamin_edit' a.id %}" class="btn btn-warning btn-sm">Edit</a>
+<a href="{% url 'jeniskelamin_hapus' a.id %}" class="btn btn-danger btn-sm"
+onclick="return confirm('Yakin hapus?')">Hapus</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

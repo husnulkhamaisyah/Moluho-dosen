@@ -1,0 +1,62 @@
+{% extends 'base/superadmin.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">{{ title }}</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- ERROR -->
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    {{ form.errors }}
+                </div>
+                {% endif %}
+
+                <div class="row">
+
+                    <!-- Fakultas -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Fakultas</label>
+                        {{ form.id_fakultas }}
+                    </div>
+
+                    <!-- Kode -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Kode Jurusan</label>
+                        {{ form.kode_jurusan }}
+                    </div>
+
+                    <!-- Nama -->
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label">Nama Jurusan</label>
+                        {{ form.nama_jurusan }}
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-between mt-3">
+                    <a href="{% url 'jurusan_list' %}" class="btn btn-secondary">
+                        ← Kembali
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        💾 Simpan
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

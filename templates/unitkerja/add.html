@@ -1,0 +1,50 @@
+{% extends 'base/superadmin.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h4>{{ title }}</h4>
+
+    <div class="card shadow mt-3">
+        <div class="card-body">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label>Kode Unit</label>
+                    {{ form.kodeunit }}
+                </div>
+
+                <div class="mb-3">
+                    <label>Nama Unit</label>
+                    {{ form.nama_unit }}
+                </div>
+
+                <div class="mb-3">
+                    <label>Unit Kerja</label>
+                    {{ form.unitkerja }}
+                </div>
+
+                <div class="mb-3">
+                    <label>Jenis Unit</label>
+                    {{ form.jenisunit }}
+                </div>
+
+                <div class="mb-3">
+                    <label>Nama Singkat</label>
+                    {{ form.nama_singkat }}
+                </div>
+
+                <button class="btn btn-success">Simpan</button>
+                <a href="{% url 'unitkerja_list' %}" class="btn btn-secondary">Kembali</a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

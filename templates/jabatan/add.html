@@ -1,0 +1,72 @@
+{% extends 'base/superadmin.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow border-0">
+
+        <!-- HEADER -->
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">{{ title }}</h5>
+        </div>
+
+        <div class="card-body">
+
+            <!-- ERROR HANDLING -->
+            {% if form.errors %}
+            <div class="alert alert-danger">
+                <strong>Terjadi kesalahan!</strong>
+                <ul class="mb-0">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <!-- FORM -->
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- Nama Jabatan -->
+                <div class="mb-3">
+                    <label class="form-label">Nama Jabatan</label>
+                    {{ form.namajabatan }}
+                </div>
+
+                <!-- Klasifikasi Jabatan -->
+                <div class="mb-3">
+                    <label class="form-label">Klasifikasi Jabatan</label>
+                    {{ form.tpklasifikasiJabatan_id }}
+                </div>
+
+                <!-- Tunjangan -->
+                <div class="mb-3">
+                    <label class="form-label">Tunjangan</label>
+                    {{ form.tunjangan }}
+                </div>
+
+                <!-- BUTTON -->
+                <div class="d-flex justify-content-between mt-4">
+
+                    <a href="{% url 'jabatan_list' %}" class="btn btn-secondary">
+                        ← Kembali
+                    </a>
+
+                    <button type="submit" class="btn btn-success">
+                        💾 Simpan Data
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<title>MOLUHO - Super Admin</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body{ background:#f4f6f9; }
+
+/* Sidebar */
+.sidebar{
+    height:100vh;
+    background:#002855;
+    color:white;
+    overflow-y:auto; /* ✅ INI YANG PENTING */
+}
+
+/* Scroll biar halus */
+.sidebar::-webkit-scrollbar{
+    width:6px;
+}
+.sidebar::-webkit-scrollbar-thumb{
+    background:#004aad;
+    border-radius:10px;
+}
+
+.sidebar a{
+    color:white;
+    text-decoration:none;
+    display:block;
+    padding:12px;
+    border-radius:8px;
+    transition:0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+    background:#004aad;
+}
+
+/* Submenu */
+.sidebar .collapse a{
+    font-size:14px;
+    padding-left:25px;
+}
+
+/* Card */
+.card-dashboard{
+    border:none;
+    border-radius:15px;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark bg-primary">
+<div class="container-fluid">
+<span class="navbar-brand">
+MOLUHO - Sistem Kepegawaian UHO
+</span>
+
+<a href="/logout/" class="btn btn-light">
+<i class="bi bi-box-arrow-right"></i> Logout
+</a>
+</div>
+</nav>
+
+<div class="container-fluid">
+<div class="row">
+
+<!-- Sidebar -->
+<div class="col-md-2 sidebar p-3">
+
+<h5 class="text-center mb-4">SUPER ADMIN</h5>
+
+<a href="/superadmin/" class="{% if request.path == '/superadmin/' %}active{% endif %}">
+<i class="bi bi-speedometer2"></i> Dashboard
+</a>
+
+<a href="{% url 'manajemen_admin' %}">
+<i class="bi bi-person-plus"></i> Manajemen Admin
+</a>
+
+<!-- DATA MASTER -->
+<a data-bs-toggle="collapse" href="#masterMenu">
+<i class="bi bi-gear"></i> Data Master
+<i class="bi bi-chevron-down float-end"></i>
+</a>
+
+<div class="collapse ms-2" id="masterMenu">
+
+<a href="{% url 'master_role' %}"><i class="bi bi-circle"></i> Role</a>
+<a href="{% url 'agama_list' %}"><i class="bi bi-circle"></i> Agama</a>
+<a href="{% url 'jeniskelamin_list' %}"><i class="bi bi-circle"></i> Jenis Kelamin</a>
+<a href="{% url 'status_list' %}"><i class="bi bi-circle"></i> Status Pegawai</a>
+<a href="{% url 'pangkat_list' %}"><i class="bi bi-circle"></i> Pangkat Golongan</a>
+<a href="{% url 'pendidikan_list' %}"><i class="bi bi-circle"></i> Pendidikan</a>
+<a href="{% url 'unitkerja_list' %}"><i class="bi bi-circle"></i>Fakultas</a>
+<a href="{% url 'jurusan_list' %}"><i class="bi bi-circle"></i> Jurusan</a>
+<a href="{% url 'prodi_list' %}"><i class="bi bi-circle"></i> Program Studi</a>
+<a href="{% url 'klasifikasi_list' %}"><i class="bi bi-circle"></i> Klasifikasi Jabatan</a>
+<a href="{% url 'jabatan_list' %}"><i class="bi bi-circle"></i> Jabatan</a>
+<a href="{% url 'penghargaan_list' %}"><i class="bi bi-circle"></i> Penghargaan</a>
+<a href="{% url 'cuti_list' %}"><i class="bi bi-circle"></i> Cuti</a>
+<a href="{% url 'gajipokok_list' %}"><i class="bi bi-circle"></i> Gaji Pokok</a>
+<a href="{% url 'tugastambahan_list' %}"><i class="bi bi-circle"></i> Tugas Tambahan</a>
+
+</div>
+
+<a href="{% url 'pegawai_list' %}"><i class="bi bi-folder"></i> Data Pegawai</a>
+
+<a data-bs-toggle="collapse" href="#riwayatMenu">
+<i class="bi bi-clock-history"></i> Data Riwayat
+<i class="bi bi-chevron-down float-end"></i>
+</a>
+<div class="collapse ms-2" id="riwayatMenu">
+
+<a href="{% url 'hubungan_list' %}"><i class="bi bi-circle"></i> Hubungan Keluarga</a>
+<a href="#"><i class="bi bi-circle"></i> Riwayat KGB</a>
+<a href="#"><i class="bi bi-circle"></i> Riwayat Impassing</a>
+<a href="#"><i class="bi bi-circle"></i> Riwayat PMK</a>
+<a href="#"><i class="bi bi-circle"></i> Jabatan Tambahan Dosen</a>
+<a href="#"><i class="bi bi-circle"></i> Mutasi</a>
+<a href="#"><i class="bi bi-circle"></i> Pangkat Golongan</a>
+<a href="#"><i class="bi bi-circle"></i> Pendidikan</a>
+<a href="#"><i class="bi bi-circle"></i> Penghargaan</a>
+<a href="#"><i class="bi bi-circle"></i> Jabatan</a>
+<a href="#"><i class="bi bi-circle"></i> Status Pegawai</a>
+<a href="#"><i class="bi bi-circle"></i> Tugas Belajar</a>
+</div>
+<a href="{% url 'dokumenpegawai_list' %}"><i class="bi bi-folder"></i> Dokumen Pegawai</a>
+<a href="#"><i class="bi bi-file-earmark-bar-graph"></i> Laporan Sistem</a>
+
+</div>
+
+<!-- CONTENT -->
+<div class="col-md-10 p-4">
+{% block content %}
+{% endblock %}
+</div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
